@@ -98,8 +98,8 @@ msg {
 #### XML
 
 ```
-<[ValueStruct.name] type= "array">
-  <[ValueStruct.name]_child type="record">
+<msg type= "array">
+  <msg_child type="record">
     <c1 type="string">c1</c1>
     <a1 type="array">
       <a1_child type="int">0</a1_child>
@@ -117,8 +117,8 @@ msg {
         <a2c1 type="string">a2c1</a2c1>
       </a2_child>
     </a2>
-  </[ValueStruct.name]_child>
-</[ValueStruct.name]>
+  </msg_child>
+</msg>
 ```
 
 #### JSON
