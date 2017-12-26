@@ -46,6 +46,26 @@ XML、JSONコンテキストに1レコードの書き込みを行う。
 コンテキスト中のstring要素中のエスケープされたXML、JSON文字列をXML、JSONの子要素として展開する。
 JSONコンテキストのみ実装。XMLコンテキストの場合は展開されずそのままとなる。
 
+
+以下のようにエスケープされたJSON文字列("data"部分)を展開する。
+
+```
+{
+  "event":"test",
+  "data":"{\"foo\":\"bar\"}" ... エスケープされたJSON文字列
+}
+```
+
+
+```
+{
+  "event":"test",
+  "data": {
+    "foo":"bar"
+  }
+} 
+```
+
 ### MSGCLOSE
 
 読み込みモードの場合はXML、JSONコンテキストの破棄を行う。
@@ -56,9 +76,6 @@ JSONコンテキストのみ実装。XMLコンテキストの場合は展開さ�
 * 予約領域(名前:型)
   * object:object
     * 読み書きに使用するBLOB
-  * context:int
-    * 内部コンテキストの識別に使用
-    * 書き換え禁止
   * content_type:varchar()
     * XMLかJSONかをmimeで指定する
       * application/xml or application/json
