@@ -97,7 +97,6 @@ JSONコンテキストのみ実装。XMLコンテキストの場合は展開さ�
 ```
 msg {
     object          object;            # 予約
-    context         int;               # 予約
     content_type    varchar(64);       # 予約
 
     data {                             # 予約
