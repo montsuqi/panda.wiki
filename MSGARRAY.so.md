@@ -74,30 +74,29 @@ JSONコンテキストのみ実装。XMLコンテキストの場合は展開さ�
 ## DB定義体仕様
 
 * 予約領域(名前:型)
-  * object:object
-    * 読み書きに使用するBLOB
-  * content_type:varchar()
-    * XMLかJSONかをmimeで指定する
-      * application/xml or application/json
-  * data:record
-    * このレコード以下に任意領域を定義する
+    * object:object
+        * 読み書きに使用するBLOB
+    * mode
+        * 0:READ,1:WRITE,2:WRITE_XML,3:WRITE_JSON
+    * data:record
+        * このレコード以下に任意領域を定義する
 
 * 任意領域で使える型
-  * int
-  * char
-  * varchar
-  * float
-  * number
-  * bool
-  * record
-  * array
+    * int
+    * char
+    * varchar
+    * float
+    * number
+    * bool
+    * record
+    * array
 
 定義体の例を以下に示す。
 
 ```
 msg {
     object          object;            # 予約
-    content_type    varchar(64);       # 予約
+    mode            int;               # 予約
 
     data {                             # 予約
         c1      char(128);             # 以下、任意領域
