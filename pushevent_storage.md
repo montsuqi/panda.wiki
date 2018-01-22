@@ -15,5 +15,6 @@ create table monpushevent (
   data text
 );
 
-create index monpushevent_
+create index monpushevent_event on monpushevent (event);
+create index monpushevent_pushed_at on monpushevent (pushed_at);
 ```
