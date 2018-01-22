@@ -20,7 +20,7 @@ create index monpushevent_pushed_at on monpushevent (pushed_at);
 ```
 
 * id
-  * 日レセAPIでは利用しない(デバッグ用)
+  * PUSH通知保存ID
 * event
   * PUSH通知のイベント
 * user
