@@ -6,4 +6,4 @@
 
 ## その他
 
-* [[PUSH通知保存|monpushevent]]
+* [[PUSH通知保存|pushevent_storage]]
