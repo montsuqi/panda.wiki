@@ -20,15 +20,15 @@ create index monpushevent_pushed_at on monpushevent (pushed_at);
 ```
 
 * id
-  * PUSH通知保存ID
+    * PUSH通知保存ID
 * event
-  * PUSH通知のイベント
+    * PUSH通知のイベント
 * user
-  * PUSH通知のイベントを発生させた日レセユーザ
+    * PUSH通知のイベントを発生させた日レセユーザ
 * pushed_at
-  * PUSH通知作成(.='送信)時間
+    * PUSH通知作成(.='送信)時間
 * data
-  * PUSH通知内容
+    * PUSH通知内容
 
 monpushテーブルはミドルウェアで作成する。
 
@@ -36,3 +36,50 @@ monpushテーブルはミドルウェアで作成する。
 
 * monpusheventコマンドまたはPushEvent.soでのPUSH通知保存時にミドルウェアでmonpusheventテーブルに登録する。
 * 古いPUSH通知の削除はPUSH通知登録時に自動で行う。
+
+## PUSH通知取得API案
+
+### 概要
+
+* POSTメソッド
+* API名
+  * pusheventget
+
+### リクエスト
+
+```
+{
+  "event":"accept",
+  "user":"orca",
+  "start_time":"2018-01-01 00:00",
+  "end_time":"2018-01-31 23:59"
+}
+```
+
+* event
+    * イベントによる絞り込み(空白の場合は任意)
+* user
+    * 日レセユーザによる絞り込み(空白の場合は任意)
+* start_time
+    * 日時による絞り込み開始時間(空白の場合は全期間)
+* end_time
+    * 日時による絞り込み終了時間(空白の場合は全期間)
+
+### レスポンス
+
+```
+[
+  {
+    "id": 1,
+    "event":"accept",
+    "user":"doctor1",
+    "pushed_at":"2018-01-01 23:30:02",
+    "data": {
+      ... PUSH通知内容
+    }
+  },
+  {
+    ... 上と同様の内容
+  }
+]
+```
