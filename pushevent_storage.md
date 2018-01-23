@@ -9,8 +9,8 @@ PUSH通知送信時にDBにPUSH通知を保存しておき、後で日レセAPI�
 ```
 create table monpushevent (
   id varchar(37) primary key,
-  event varchar(256),
-  user varchar(256),
+  event varchar(128),
+  user varchar(128),
   pushed_at timestamp with time_zone,
   data varchar(2048);
 );
