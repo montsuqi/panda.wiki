@@ -8,11 +8,11 @@ PUSH通知送信時にDBにPUSH通知を保存しておき、後で日レセAPI�
 
 ```
 create table monpushevent (
-  id serial,
+  id varchar(37) primary key,
   event varchar(256),
   user varchar(256),
   pushed_at timestamp with time_zone,
-  data text
+  data varchar(2048);
 );
 
 create index monpushevent_event on monpushevent (event);
