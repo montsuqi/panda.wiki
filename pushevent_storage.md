@@ -10,13 +10,13 @@ PUSH通知送信時にDBにPUSH通知を保存しておき、後で日レセAPI�
 create table monpushevent (
   id varchar(37) primary key,
   event varchar(128),
-  user varchar(128),
+  exuser varchar(128),
   pushed_at timestamp with time_zone,
   data varchar(2048);
 );
 
 create index monpushevent_event on monpushevent (event);
-create index monpushevent_user on monpushevent (user);
+create index monpushevent_user on monpushevent (exuser);
 create index monpushevent_pushed_at on monpushevent (pushed_at);
 ```
 
@@ -24,7 +24,7 @@ create index monpushevent_pushed_at on monpushevent (pushed_at);
     * PUSH通知保存ID
 * event
     * PUSH通知のイベント
-* user
+* exuser
     * PUSH通知のイベントを発生させた日レセユーザ
 * pushed_at
     * PUSH通知作成(.='送信)時間
