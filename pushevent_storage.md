@@ -24,7 +24,7 @@ create index monpushevent_pushed_at on monpushevent (pushed_at);
     * PUSH通知保存ID
 * event
     * PUSH通知のイベント
-* exuser
+* user_
     * PUSH通知のイベントを発生させた日レセユーザ
 * pushed_at
     * PUSH通知作成(.='送信)時間
