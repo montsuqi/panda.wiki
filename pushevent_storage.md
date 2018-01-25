@@ -8,7 +8,7 @@ PUSH通知送信時にDBにPUSH通知を保存しておき、後で日レセAPI�
 
 ```
 create table monpushevent (
-  id varchar(37) primary key,
+  id int,
   event varchar(128),
   user_ varchar(128),
   pushed_at timestamp with time_zone,
@@ -76,7 +76,7 @@ monpushテーブルはミドルウェアで作成する。
     "id": 1,
     "event":"accept",
     "user":"doctor1",
-    "pushed_at":"2018-01-01 23:30:02",
+    "time":"2018-01-01 23:30:02",
     "data": {
       ... PUSH通知内容
     }
