@@ -18,6 +18,7 @@ create table monpushevent (
 create index monpushevent_event on monpushevent (event);
 create index monpushevent_user on monpushevent (user_);
 create index monpushevent_pushed_at on monpushevent (pushed_at);
+create sequence seqmonpushevent;
 ```
 
 * id
