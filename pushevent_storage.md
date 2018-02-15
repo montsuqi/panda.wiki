@@ -8,6 +8,7 @@ PUSH通知送信時にDBにPUSH通知を保存しておき、後で日レセAPI�
 
 ```
 create table monpushevent (
+  uuid varchar(37) PRIMARY KEY,
   id int,
   event varchar(128),
   user_ varchar(128),
@@ -15,12 +16,15 @@ create table monpushevent (
   data varchar(2048);
 );
 
+create index monpushevent_uuid on monpushevent (uuid);
 create index monpushevent_event on monpushevent (event);
 create index monpushevent_user on monpushevent (user_);
 create index monpushevent_pushed_at on monpushevent (pushed_at);
 create sequence seqmonpushevent;
 ```
 
+* uuid
+    * PUSH通知保存UUID
 * id
     * PUSH通知保存ID
 * event
@@ -74,6 +78,7 @@ monpushテーブルはミドルウェアで作成する。
 ```
 [
   {
+    "uuid": "70074352-120b-11e8-ac19-d3ededc8428c",
     "id": 1,
     "event":"accept",
     "user":"doctor1",
