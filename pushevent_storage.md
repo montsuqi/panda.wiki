@@ -26,7 +26,7 @@ create sequence seqmonpushevent;
 * uuid
     * PUSH通知保存UUID
 * id
-    * PUSH通知保存ID
+    * PUSH通知保存ID(1~65535の自動インクリメントされる値)
 * event
     * PUSH通知のイベント
 * user_
@@ -41,7 +41,7 @@ monpushテーブルはミドルウェアで作成する。
 ## PUSH通知保存
 
 * monpusheventコマンドまたはPushEvent.soでのPUSH通知保存時にミドルウェアでmonpusheventテーブルに登録する。
-* 古いPUSH通知の削除はPUSH通知登録時に自動で行う。
+* PUSH通知登録時に登録から7日間を過ぎたPUSH通知を自動削除する。
 
 ## PUSH通知取得API案
 
